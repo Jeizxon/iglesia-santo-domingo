@@ -1,0 +1,449 @@
+/* ==========================================================================
+   SISTEMA DE DISEÑO — IGLESIA DE SANTO DOMINGO DE TUNJA (FASE 1)
+   Archivo: css/pages.css
+   Propósito: Composiciones específicas de las 7 páginas conectadas,
+              respetando proporciones de imagen (aspect-ratio + object-fit),
+              estabilidad de viewport (svh) y colapso móvil (< 768px).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PÁGINA INICIO (index.html) — Hero Editorial Asimétrico (No centrado)
+   -------------------------------------------------------------------------- */
+.hero-institutional {
+  min-height: calc(100svh - var(--header-height) - 2.25rem);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-12);
+  background:
+    radial-gradient(circle at 80% 25%, rgba(158, 123, 47, 0.10), transparent 55%),
+    linear-gradient(180deg, var(--color-bg-elevated) 0%, var(--color-bg-canvas) 100%);
+  border-bottom: 1px solid var(--color-border-medium);
+}
+
+.hero-institutional__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.hero-institutional__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+/* Título principal imponente con clamp() y animación de reflejo lumínico sobre las letras */
+.hero-title-mirror {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(2.65rem, 5.1vw + 0.9rem, 5.15rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.022em;
+  color: var(--color-ink-primary);
+  margin-bottom: var(--space-1);
+  z-index: 1;
+}
+
+.hero-title-mirror::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 36%,
+    rgba(182, 143, 60, 0.48) 45%,
+    rgba(255, 251, 238, 0.92) 50%,
+    rgba(182, 143, 60, 0.48) 55%,
+    transparent 64%,
+    transparent 100%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  background-position: 140% 0;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  user-select: none;
+  animation: titleLightReflection 6.5s var(--ease-solemn) infinite;
+}
+
+@keyframes titleLightReflection {
+  0%,
+  18% {
+    background-position: 145% 0;
+  }
+  62%,
+  100% {
+    background-position: -45% 0;
+  }
+}
+
+.hero-institutional__subtitle {
+  position: relative;
+  z-index: 2;
+  font-size: var(--text-lg);
+  color: var(--color-ink-secondary);
+  max-width: 56ch;
+}
+
+.hero-institutional__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.hero-institutional__media .skeuo-carved-wood-frame__mat {
+  aspect-ratio: 4 / 3;
+}
+
+/* Capitular discreta tipo edición vaticana para la presentación breve */
+.dropcap-paragraph::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  line-height: 0.85;
+  font-weight: 700;
+  padding-right: var(--space-3);
+  padding-top: 4px;
+  color: var(--color-accent-almagre);
+}
+
+/* Grilla asimétrica de los 3 accesos directos destacados (Lead + Par apilado) */
+.featured-shortcuts {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.featured-shortcuts__lead {
+  display: flex;
+}
+
+.featured-shortcuts__stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* --------------------------------------------------------------------------
+   2. PÁGINA LA IGLESIA (iglesia.html)
+   -------------------------------------------------------------------------- */
+.arch-feature-figure .skeuo-carved-wood-frame__mat {
+  aspect-ratio: 4 / 3;
+}
+
+.bibliography-list {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.bibliography-list li {
+  margin: 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed rgba(94, 76, 48, 0.25);
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+}
+
+.bibliography-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. PÁGINA PATRIMONIO (patrimonio.html) — Zig-Zag Editorial de 2 Columnas
+   -------------------------------------------------------------------------- */
+.heritage-collection {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.heritage-entry {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+/* Alternancia visual Zig-Zag en escritorio */
+.heritage-entry:nth-child(even) {
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.heritage-entry:nth-child(even) .heritage-entry__media {
+  order: 2;
+}
+
+.heritage-entry:nth-child(even) .heritage-entry__dossier {
+  order: 1;
+}
+
+.heritage-entry__media .skeuo-carved-wood-frame__mat {
+  aspect-ratio: 4 / 3;
+}
+
+.heritage-license-note {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg-surface);
+  border-left: 3px solid var(--color-material-gold);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. PÁGINA GALERÍA (galeria.html) — Mosaico Asimétrico de 8+ Fotografías
+   -------------------------------------------------------------------------- */
+.gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.gallery-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Variación asimétrica controlada (DESIGN_VARIANCE: 8) */
+.gallery-card--wide {
+  grid-column: span 2;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-ambient-sm);
+  overflow: hidden;
+}
+
+.gallery-card[hidden] {
+  display: none;
+}
+
+.gallery-card__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background-color: #241912;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  transition: transform var(--duration-press) var(--ease-out-strong);
+}
+
+.gallery-card--wide .gallery-card__trigger {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-card__trigger img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-modal) var(--ease-out-strong), opacity var(--duration-ui) ease;
+}
+
+.gallery-card__zoom-pill {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(24, 17, 13, 0.84);
+  color: var(--color-ink-on-dark);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card__trigger:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.gallery-card__trigger:focus-visible {
+  outline: 3px solid var(--color-accent-almagre);
+  outline-offset: -3px;
+}
+
+.gallery-card__trigger:active {
+  transform: scale(0.985);
+}
+
+.gallery-card__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex: 1;
+  border-top: 2px solid var(--color-material-gold);
+}
+
+.gallery-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-ink-primary);
+}
+
+.gallery-card__desc {
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+
+.gallery-card__credit {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-ink-muted);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-hairline);
+  margin-top: var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   5. PÁGINA ACTUALIDAD Y ACTIVIDADES (actualidad.html)
+   -------------------------------------------------------------------------- */
+.bulletin-lead {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: 1px solid var(--color-border-medium);
+}
+
+.bulletin-lead__media,
+.bulletin-item__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--color-border-medium);
+  background-color: var(--color-bg-elevated);
+}
+
+.bulletin-lead__media img,
+.bulletin-item__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bulletin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.bulletin-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+}
+
+.bulletin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.bulletin-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   6. PÁGINA VISITA Y CONTACTO (visita.html)
+   -------------------------------------------------------------------------- */
+.map-frame-box .skeuo-carved-wood-frame__mat {
+  aspect-ratio: 16 / 10;
+}
+
+/* --------------------------------------------------------------------------
+   7. PÁGINA MUSEO VIRTUAL (museo.html) — Composición de portada sin visor 3D
+   -------------------------------------------------------------------------- */
+.museum-cover {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-10);
+  align-items: center;
+}
+
+.museum-cover__plate .skeuo-carved-wood-frame__mat {
+  aspect-ratio: 4 / 3;
+}
+
+.museum-notice-box {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  background-color: var(--color-bg-parchment);
+  border: 1px solid var(--color-border-strong);
+  border-left: 5px solid var(--color-accent-almagre);
+  box-shadow: var(--shadow-ambient-sm);
+}
+
+/* --------------------------------------------------------------------------
+   8. CASCADA SUTIL DE ENTRADA Y RESPONSIVIDAD (< 1024px y < 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .gallery-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-institutional {
+    min-height: auto;
+    padding-block: var(--space-8);
+  }
+
+  .hero-institutional__grid,
+  .featured-shortcuts,
+  .heritage-entry,
+  .heritage-entry:nth-child(even),
+  .gallery-mosaic,
+  .bulletin-lead,
+  .bulletin-grid,
+  .museum-cover {
+    grid-template-columns: 1fr;
+  }
+
+  .heritage-entry:nth-child(even) .heritage-entry__media,
+  .heritage-entry:nth-child(even) .heritage-entry__dossier {
+    order: initial;
+  }
+
+  .gallery-card--wide {
+    grid-column: span 1;
+  }
+
+  .gallery-card--wide .gallery-card__trigger {
+    aspect-ratio: 4 / 3;
+  }
+}
